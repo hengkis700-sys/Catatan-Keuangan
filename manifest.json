@@ -1,6 +1,7 @@
 {
   "name": "Catatan Uang",
   "short_name": "Catatan Uang",
+  "id": "/Catatan-Keuangan/",
   "description": "Catatan keuangan gratis: catat pemasukan dan pengeluaran harian.",
   "start_url": "./",
   "scope": "./",
@@ -26,5 +27,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "finance",
+    "productivity"
   ]
 }
