@@ -95,6 +95,17 @@ th.r,td.r{text-align:right}
 tbody tr:nth-child(even) td{background:#F8FAF8}
 tfoot td{position:sticky;bottom:0;background:#E6F3EC;font-weight:800;border-bottom:0}
 .top2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cBar svg{max-width:520px;display:block;margin:0 auto}
+@media print{
+.hd,.tabs,#s1,.noprint{display:none!important}
+body{background:#fff}main{margin:0;padding:0;max-width:none}
+.card{box-shadow:none;padding:0;margin:0}
+.tw{max-height:none;overflow:visible;border:0}
+table{min-width:0;font-size:11px}
+th{position:static;background:#173B2F!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tfoot td{position:static;background:#E6F3EC!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td{white-space:normal}tr{break-inside:avoid}
+#tJudul{font-size:16px;margin-bottom:8px}}
 .rem{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#FFF6E0;border:1px solid #F2D58A;color:#5E4400;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px}
 .rem button{border:0;background:#5E4400;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 details{margin-top:12px;font-size:13px}
@@ -110,7 +121,7 @@ summary{cursor:pointer;color:var(--mute);font-weight:600}
 <div class="tabs" role="tablist"><button id="t1" class="on" role="tab" aria-selected="true">Catatan</button><button id="t2" role="tab" aria-selected="false">Tabel Harian</button></div>
 
 <div id="s1">
-  <div class="rem" id="rem" hidden><span id="remTx"></span><button id="remBtn">Cadangkan</button></div>
+  <div class="rem" id="rem" hidden><span id="remTx"></span><button id="remBtn">Simpan sekarang</button></div>
   <section class="bal"><small>Saldo bulan ini</small><b id="sSaldo">Rp0</b><div class="bar"><i id="pbar"></i></div><p id="pTxt"></p></section>
   <div class="two">
     <div class="mini"><small>Pemasukan</small><b class="in" id="sIn">Rp0</b></div>
@@ -147,12 +158,12 @@ summary{cursor:pointer;color:var(--mute);font-weight:600}
     </div>
   </div>
   <section class="card">
-    <h2>Cadangan data</h2>
+    <h2>Amankan catatan</h2>
     <p class="note" id="bkInfo" style="margin-top:0"></p>
-    <div class="top2"><button class="btn gh" id="bFile">Simpan cadangan</button><button class="btn gh" id="bBuka">Pulihkan dari file</button></div>
+    <div class="top2"><button class="btn gh" id="bFile">Simpan catatan ke file</button><button class="btn gh" id="bBuka">Pulihkan catatan dari file</button></div>
     <input type="file" id="fIn" accept=".json,application/json" hidden>
     <details><summary>Cara lain: salin dan tempel teks</summary>
-      <textarea id="cad" aria-label="Teks cadangan" style="margin-top:10px"></textarea>
+      <textarea id="cad" aria-label="Teks catatan" style="margin-top:10px"></textarea>
       <div class="top2"><button class="btn gh" id="bTampil">Tampilkan teks</button><button class="btn gh" id="bPulih">Pulihkan dari teks</button></div>
     </details>
     <p class="note" id="cadMsg" role="status"></p>
@@ -161,9 +172,11 @@ summary{cursor:pointer;color:var(--mute);font-weight:600}
 
 <div id="s2" hidden>
   <section class="card">
-    <h2>Tabel harian</h2>
+    <h2 id="tJudul">Tabel harian</h2>
+    <div class="top2 noprint"><button class="btn gh" id="bCsv">Unduh Excel (.csv)</button><button class="btn gh" id="bCetak">Cetak</button></div>
+    <p class="note noprint" id="csvMsg" role="status" style="margin:6px 0 10px"></p>
     <div class="tw"><table><thead><tr><th>Tanggal</th><th>Jam</th><th>Keterangan</th><th>Catatan</th><th class="r">Pemasukan</th><th class="r">Pengeluaran</th><th class="r">Saldo</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
-    <p class="note">Urut dari tanggal paling awal, mengikuti bulan yang dipilih di bagian atas. Geser ke samping bila kolom terpotong. Untuk mengubah atau menghapus, buka tab Catatan.</p>
+    <p class="note noprint">Urut dari tanggal paling awal. Tabel, tombol Unduh, dan tombol Cetak memakai bulan yang dipilih di bagian atas. Geser ke samping bila kolom terpotong. Untuk mengubah atau menghapus, buka tab Catatan.</p>
   </section>
 </div>
 </main>
@@ -220,12 +233,13 @@ function render(){
   charts(all);table(all);backupInfo();
 }
 function charts(all){
-  var ms=[],i,g="",vals,mx;
-  for(i=5;i>=0;i--)ms.push(addM($("bulan").value,-i));
-  vals=ms.map(monthSum);mx=1;vals.forEach(function(v){mx=Math.max(mx,v[0],v[1])});
-  ms.forEach(function(m,k){var x=k*53+8,hi=vals[k][0]/mx*96,ho=vals[k][1]/mx*96;
-    g+='<rect x="'+x+'" y="'+(118-hi)+'" width="18" height="'+hi+'" rx="4" fill="#10B981"/><rect x="'+(x+21)+'" y="'+(118-ho)+'" width="18" height="'+ho+'" rx="4" fill="#E26A6A"/><text x="'+(x+19.5)+'" y="136" text-anchor="middle" font-size="10" fill="#6B7B72">'+new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"short"})+'</text>'});
-  $("cBar").innerHTML='<svg viewBox="0 0 330 142" width="100%" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan"><line x1="0" y1="118" x2="330" y2="118" stroke="#E4EAE6"/>'+g+'</svg>';
+  var ms=[],i,g="",vals,mx=1,any=false,sel=$("bulan").value,st=addM(sel,-5);
+  if(st<"2026-12")st="2026-12";
+  for(i=0;i<6;i++)ms.push(addM(st,i));
+  vals=ms.map(monthSum);vals.forEach(function(v){mx=Math.max(mx,v[0],v[1]);if(v[0]||v[1])any=true});
+  ms.forEach(function(m,k){var x=k*53+8,hi=vals[k][0]/mx*96,ho=vals[k][1]/mx*96,fl=m===sel?'font-weight="800" fill="#14211B"':'fill="#6B7B72"';
+    g+='<rect x="'+x+'" y="'+(118-hi)+'" width="18" height="'+hi+'" rx="4" fill="#10B981"/><rect x="'+(x+21)+'" y="'+(118-ho)+'" width="18" height="'+ho+'" rx="4" fill="#E26A6A"/><text x="'+(x+19.5)+'" y="134" text-anchor="middle" font-size="10" '+fl+'>'+new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"short"})+'</text><text x="'+(x+19.5)+'" y="146" text-anchor="middle" font-size="9" '+fl+'>'+m.slice(0,4)+'</text>'});
+  $("cBar").innerHTML='<svg viewBox="0 0 330 152" width="100%" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan, mulai Desember 2026"><line x1="0" y1="118" x2="330" y2="118" stroke="#E4EAE6"/>'+(any?'':'<text x="165" y="70" text-anchor="middle" font-size="12" fill="#6B7B72">Belum ada transaksi di 6 bulan ini</text>')+g+'</svg>';
   var tot=0,by={};
   all.forEach(function(x){if(x.j==="out"){var c=catOf(x);by[c[0]]=by[c[0]]||[0,c];by[c[0]][0]+=x.a;tot+=x.a}});
   if(!tot){$("cPie").innerHTML='<p class="empty">Belum ada pengeluaran bulan ini.</p>';return}
@@ -236,6 +250,7 @@ function charts(all){
   $("cPie").innerHTML='<div class="pie"><svg viewBox="0 0 120 120" role="img" aria-label="Komposisi pengeluaran"><g transform="rotate(-90 60 60)">'+sv+'</g><text x="60" y="57" text-anchor="middle" font-size="9" fill="#6B7B72">Total</text><text x="60" y="71" text-anchor="middle" font-size="13" font-weight="800" fill="#14211B">'+sh(tot)+'</text></svg><ul>'+lg+'</ul></div>';
 }
 function table(all){
+  $("tJudul").textContent="Tabel harian · "+new Date($("bulan").value+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
   var arr=all.slice().sort(function(a,b){return a.w>b.w?1:-1}),s=0,ti=0,to=0,h="";
   arr.forEach(function(x){
     if(x.j==="in"){s+=x.a;ti+=x.a}else{s-=x.a;to+=x.a}
@@ -275,27 +290,41 @@ function setMeta(o){try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}}
 function dd(iso){return Math.floor((Date.now()-new Date(iso).getTime())/864e5)}
 function backupInfo(){
   var m=getMeta(),has=data.length>0,tx;
-  tx=m.last?"Terakhir dicadangkan: "+(dd(m.last)<1?"hari ini":dd(m.last)+" hari lalu")+".":"Belum pernah dicadangkan.";
-  $("bkInfo").textContent="Data hanya tersimpan di HP ini. Simpan cadangan ke file, lalu kirim ke Google Drive atau WhatsApp Anda sendiri. "+tx;
+  tx=m.last?"Terakhir disimpan ke file: "+(dd(m.last)<1?"hari ini":dd(m.last)+" hari lalu")+".":"Belum pernah disimpan ke file.";
+  $("bkInfo").textContent="Catatan Anda hanya tersimpan di HP ini. Simpan catatan ke file, lalu kirim ke Google Drive atau WhatsApp Anda sendiri. "+tx;
   var need=has&&(m.last?dd(m.last)>=7:dd(m.first||new Date().toISOString())>=3);
   $("rem").hidden=!need;
-  if(need)$("remTx").textContent=m.last?"Sudah "+dd(m.last)+" hari catatan Anda belum dicadangkan.":"Catatan Anda belum pernah dicadangkan. Cadangkan agar tidak hilang.";
+  if(need)$("remTx").textContent=m.last?"Sudah "+dd(m.last)+" hari catatan Anda belum disimpan ke file.":"Catatan Anda belum pernah disimpan ke file. Simpan agar tidak hilang.";
+}
+function simpanFile(f,done){
+  function unduh(){var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);done(f)}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Catatan Uang"}).then(function(){done(f)}).catch(function(e){if(!e||e.name!=="AbortError")unduh()});return}
+  unduh()
 }
 function cadangFile(){
   var f=new File([JSON.stringify(data)],"catatan-uang-"+nowLocal().slice(0,10)+".json",{type:"application/json"});
-  function tandai(){var m=getMeta();m.last=new Date().toISOString();setMeta(m);backupInfo();$("cadMsg").textContent="Cadangan siap: "+f.name+". Simpan file ini di tempat aman."}
-  function unduh(){var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);tandai()}
-  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Cadangan Catatan Uang"}).then(tandai).catch(function(e){if(!e||e.name!=="AbortError")unduh()});return}
-  unduh()
+  simpanFile(f,function(){var m=getMeta();m.last=new Date().toISOString();setMeta(m);backupInfo();$("cadMsg").textContent="Catatan tersimpan ke file: "+f.name+". Simpan file ini di tempat aman."})
+}
+function tx(v){v=String(v==null?"":v);return /^[=+\-@]/.test(v)?"'"+v:v}
+function q(v){v=String(v);return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function unduhCsv(){
+  var bln=$("bulan").value,arr=data.filter(function(x){return x.w.slice(0,7)===bln}).sort(function(a,b){return a.w>b.w?1:-1}),s=0,ti=0,to=0;
+  var rows=[["Tanggal","Jam","Keterangan","Kategori","Catatan","Pemasukan","Pengeluaran","Saldo"]];
+  arr.forEach(function(x){if(x.j==="in"){s+=x.a;ti+=x.a}else{s-=x.a;to+=x.a}
+    rows.push([x.w.slice(0,10),x.w.slice(11,16),tx(x.n),catOf(x)[0],tx(x.c),x.j==="in"?x.a:"",x.j==="out"?x.a:"",s])});
+  rows.push(["Total","","","","",ti,to,ti-to]);
+  var f=new File(["\ufeff"+rows.map(function(r){return r.map(q).join(";")}).join("\r\n")],"catatan-uang-"+bln+".csv",{type:"text/csv"});
+  simpanFile(f,function(){$("csvMsg").textContent="File "+f.name+" siap dibuka di Excel atau Google Sheets."})
 }
 function pulih(txt){
   try{var d=JSON.parse(txt);if(!Array.isArray(d))throw 0;
     d=d.filter(function(x){return x&&x.id&&x.n&&x.a&&x.w&&(x.j==="in"||x.j==="out")});
     var ids={},tambah=0;data.forEach(function(x){ids[x.id]=1});
     d.forEach(function(x){if(!ids[x.id]){x.c=x.c||"";data.push(x);tambah++}});
-    save();render();$("cadMsg").textContent=tambah+" transaksi dipulihkan"+(d.length>tambah?" ("+(d.length-tambah)+" sudah ada, dilewati)":"")+"."}
-  catch(e){$("cadMsg").textContent="File cadangan tidak valid. Pilih file .json yang dibuat dari tombol Simpan cadangan."}
+    save();render();$("cadMsg").textContent=tambah+" catatan dipulihkan"+(d.length>tambah?" ("+(d.length-tambah)+" sudah ada, dilewati)":"")+"."}
+  catch(e){$("cadMsg").textContent="File tidak valid. Pilih file .json yang dibuat dari tombol Simpan catatan ke file."}
 }
+$("bCsv").onclick=unduhCsv;$("bCetak").onclick=function(){window.print()};
 $("bFile").onclick=cadangFile;$("remBtn").onclick=cadangFile;
 $("bBuka").onclick=function(){$("fIn").click()};
 $("fIn").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){pulih(r.result)};r.readAsText(f);this.value=""};
