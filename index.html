@@ -95,6 +95,10 @@ th.r,td.r{text-align:right}
 tbody tr:nth-child(even) td{background:#F8FAF8}
 tfoot td{position:sticky;bottom:0;background:#E6F3EC;font-weight:800;border-bottom:0}
 .top2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rem{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#FFF6E0;border:1px solid #F2D58A;color:#5E4400;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.rem button{border:0;background:#5E4400;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer;color:var(--mute);font-weight:600}
 </style>
 </head>
 <body>
@@ -106,6 +110,7 @@ tfoot td{position:sticky;bottom:0;background:#E6F3EC;font-weight:800;border-bott
 <div class="tabs" role="tablist"><button id="t1" class="on" role="tab" aria-selected="true">Catatan</button><button id="t2" role="tab" aria-selected="false">Tabel Harian</button></div>
 
 <div id="s1">
+  <div class="rem" id="rem" hidden><span id="remTx"></span><button id="remBtn">Cadangkan</button></div>
   <section class="bal"><small>Saldo bulan ini</small><b id="sSaldo">Rp0</b><div class="bar"><i id="pbar"></i></div><p id="pTxt"></p></section>
   <div class="two">
     <div class="mini"><small>Pemasukan</small><b class="in" id="sIn">Rp0</b></div>
@@ -143,9 +148,13 @@ tfoot td{position:sticky;bottom:0;background:#E6F3EC;font-weight:800;border-bott
   </div>
   <section class="card">
     <h2>Cadangan data</h2>
-    <p class="note" style="margin-top:0">Data tersimpan di HP ini saja. Salin teks cadangan ke tempat aman, lalu tempel kembali dan tekan Pulihkan untuk memulihkan.</p>
-    <textarea id="cad" aria-label="Teks cadangan" style="margin-top:10px"></textarea>
-    <div class="top2"><button class="btn gh" id="bTampil">Tampilkan cadangan</button><button class="btn gh" id="bPulih">Pulihkan</button></div>
+    <p class="note" id="bkInfo" style="margin-top:0"></p>
+    <div class="top2"><button class="btn gh" id="bFile">Simpan cadangan</button><button class="btn gh" id="bBuka">Pulihkan dari file</button></div>
+    <input type="file" id="fIn" accept=".json,application/json" hidden>
+    <details><summary>Cara lain: salin dan tempel teks</summary>
+      <textarea id="cad" aria-label="Teks cadangan" style="margin-top:10px"></textarea>
+      <div class="top2"><button class="btn gh" id="bTampil">Tampilkan teks</button><button class="btn gh" id="bPulih">Pulihkan dari teks</button></div>
+    </details>
     <p class="note" id="cadMsg" role="status"></p>
   </section>
 </div>
@@ -161,7 +170,7 @@ tfoot td{position:sticky;bottom:0;background:#E6F3EC;font-weight:800;border-bott
 
 <script>
 (function(){
-var KEY="catatan-uang-v1",data=[],jenis="out",editId=null,hapusId=null,tm=null,km=false;
+var KEY="catatan-uang-v1",data=[],jenis="out",editId=null,hapusId=null,tm=null,km=false,MK="catatan-uang-meta";
 var $=function(i){return document.getElementById(i)};
 var CO=[["Makanan","🍽️","#F59E0B"],["Transport","🚗","#3B82F6"],["Belanja","🛒","#EC4899"],["Tagihan","🧾","#8B5CF6"],["Kesehatan","💊","#EF4444"],["Hiburan","🎬","#14B8A6"],["Lainnya","📦","#94A3B8"]];
 var CI=[["Gaji","💼","#10B981"],["Usaha","🏪","#0EA5E9"],["Bonus","🎁","#F59E0B"],["Lainnya","💰","#94A3B8"]];
@@ -208,7 +217,7 @@ function render(){
   $("list").innerHTML=h;
   var names={};data.forEach(function(x){names[x.n]=1});
   $("saran").innerHTML=Object.keys(names).map(function(n){return '<option value="'+esc(n)+'">'}).join("");
-  charts(all);table(all);
+  charts(all);table(all);backupInfo();
 }
 function charts(all){
   var ms=[],i,g="",vals,mx;
@@ -261,16 +270,40 @@ $("bulan").onchange=function(){if(!this.value)this.value=nowLocal().slice(0,7);r
 $("pv").onclick=function(){$("bulan").value=addM($("bulan").value,-1);render()};
 $("nx").onclick=function(){$("bulan").value=addM($("bulan").value,1);render()};
 $("cari").oninput=render;
-$("bTampil").onclick=function(){$("cad").value=JSON.stringify(data);$("cadMsg").textContent="Salin seluruh teks di atas.";$("cad").select()};
-$("bPulih").onclick=function(){
-  try{var d=JSON.parse($("cad").value);if(!Array.isArray(d))throw 0;
+function getMeta(){try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return{}}}
+function setMeta(o){try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}}
+function dd(iso){return Math.floor((Date.now()-new Date(iso).getTime())/864e5)}
+function backupInfo(){
+  var m=getMeta(),has=data.length>0,tx;
+  tx=m.last?"Terakhir dicadangkan: "+(dd(m.last)<1?"hari ini":dd(m.last)+" hari lalu")+".":"Belum pernah dicadangkan.";
+  $("bkInfo").textContent="Data hanya tersimpan di HP ini. Simpan cadangan ke file, lalu kirim ke Google Drive atau WhatsApp Anda sendiri. "+tx;
+  var need=has&&(m.last?dd(m.last)>=7:dd(m.first||new Date().toISOString())>=3);
+  $("rem").hidden=!need;
+  if(need)$("remTx").textContent=m.last?"Sudah "+dd(m.last)+" hari catatan Anda belum dicadangkan.":"Catatan Anda belum pernah dicadangkan. Cadangkan agar tidak hilang.";
+}
+function cadangFile(){
+  var f=new File([JSON.stringify(data)],"catatan-uang-"+nowLocal().slice(0,10)+".json",{type:"application/json"});
+  function tandai(){var m=getMeta();m.last=new Date().toISOString();setMeta(m);backupInfo();$("cadMsg").textContent="Cadangan siap: "+f.name+". Simpan file ini di tempat aman."}
+  function unduh(){var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);tandai()}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Cadangan Catatan Uang"}).then(tandai).catch(function(e){if(!e||e.name!=="AbortError")unduh()});return}
+  unduh()
+}
+function pulih(txt){
+  try{var d=JSON.parse(txt);if(!Array.isArray(d))throw 0;
     d=d.filter(function(x){return x&&x.id&&x.n&&x.a&&x.w&&(x.j==="in"||x.j==="out")});
     var ids={},tambah=0;data.forEach(function(x){ids[x.id]=1});
     d.forEach(function(x){if(!ids[x.id]){x.c=x.c||"";data.push(x);tambah++}});
-    save();render();$("cadMsg").textContent=tambah+" transaksi dipulihkan."}
-  catch(e){$("cadMsg").textContent="Teks cadangan tidak valid. Tempel ulang teks yang disalin dari menu Tampilkan cadangan."}
-};
-load();$("bulan").value=nowLocal().slice(0,7);resetForm();render();
+    save();render();$("cadMsg").textContent=tambah+" transaksi dipulihkan"+(d.length>tambah?" ("+(d.length-tambah)+" sudah ada, dilewati)":"")+"."}
+  catch(e){$("cadMsg").textContent="File cadangan tidak valid. Pilih file .json yang dibuat dari tombol Simpan cadangan."}
+}
+$("bFile").onclick=cadangFile;$("remBtn").onclick=cadangFile;
+$("bBuka").onclick=function(){$("fIn").click()};
+$("fIn").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){pulih(r.result)};r.readAsText(f);this.value=""};
+$("bTampil").onclick=function(){$("cad").value=JSON.stringify(data);$("cadMsg").textContent="Salin seluruh teks di atas.";$("cad").select()};
+$("bPulih").onclick=function(){pulih($("cad").value)};
+load();var m0=getMeta();if(!m0.first){m0.first=new Date().toISOString();setMeta(m0)}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+$("bulan").value=nowLocal().slice(0,7);resetForm();render();
 })();
 </script>
 <script>
