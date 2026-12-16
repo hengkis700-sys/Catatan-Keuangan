@@ -1,59 +1,62 @@
 <!DOCTYPE html>
+
 <html lang="id">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <title>Kebijakan Privasi - Catatan Uang</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Penjelasan sederhana tentang data yang digunakan, penyimpanan, dan pilihan pengguna di aplikasi Catatan Uang." name="description"/>
+<meta content="#173B2F" name="theme-color"/>
 <style>
-body{margin:0;background:#F5F7F5;color:#14211B;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 18px 48px}
-h1{font-size:26px;margin:0 0 4px;color:#173B2F}
-h2{font-size:18px;margin:28px 0 6px;color:#173B2F}
-.tgl{color:#6B7B72;margin:0 0 18px}
+:root{--g:#173B2F;--em:#0B8A5F;--bg:#F5F7F5;--ink:#1B2822;--mute:#5F6F66;--line:#E2E9E4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.in{max-width:820px;margin:0 auto;padding-left:20px;padding-right:20px}
+.top{background:var(--g);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:800;letter-spacing:.2px}
+.back{color:#fff;text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.back:hover,.back:focus-visible{background:rgba(255,255,255,.24)}
+.hero{padding-top:18px;padding-bottom:64px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7FE3B8;margin:0}
+h1{font-size:32px;line-height:1.25;margin:8px 0 12px;font-weight:800;letter-spacing:-.3px}
+.meta{margin:0;font-size:14px;color:rgba(255,255,255,.78)}
+.meta span+span::before{content:"\00b7";margin:0 8px}
+main{max-width:820px;margin:-36px auto 0;padding:0 20px 56px}
+.card{background:#fff;border-radius:18px;padding:36px 40px;box-shadow:0 1px 2px rgba(23,59,47,.06),0 10px 30px rgba(23,59,47,.08)}
+.lead{margin:0 0 24px;font-size:17px}
+nav{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:8px}
+nav strong{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+nav ol{margin:0;padding-left:20px;columns:2;column-gap:32px}
+nav li{margin:2px 0;break-inside:avoid}
+a{color:var(--em);text-underline-offset:3px}
+h2{font-size:21px;line-height:1.35;margin:40px 0 4px;padding-top:28px;border-top:1px solid var(--line);color:var(--g)}
+h2:first-of-type{margin-top:28px}
+h3{font-size:16.5px;margin:22px 0 2px;color:var(--ink)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:22px}
 li{margin:4px 0}
+li::marker{color:var(--em)}
+.kontak{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px}
+.kontak p{margin:2px 0}
+footer{max-width:820px;margin:0 auto;padding:0 20px 40px;text-align:center;color:var(--mute);font-size:13.5px}
+@media(max-width:600px){h1{font-size:26px}.card{padding:24px 20px;border-radius:16px}nav ol{columns:1}h2{font-size:19px}}
+@media print{.top .back{display:none}.card{box-shadow:none}body{background:#fff}}
 </style>
 </head>
 <body>
-<main>
-<p><a href="./" style="color:#173B2F;font-weight:700">&larr; Kembali ke aplikasi</a></p>
+<header class="top">
+<div class="in bar"><span class="brand">Catatan Uang</span><a class="back" href="./">← Kembali ke aplikasi</a></div>
+<div class="in hero">
+<p class="eyebrow">Dokumen resmi</p>
 <h1>Kebijakan Privasi</h1>
-<p class="tgl">Aplikasi: Catatan Uang &middot; Berlaku sejak 16 Desember 2026</p>
-
-<p>Catatan Uang adalah aplikasi untuk mencatat pemasukan dan pengeluaran pribadi. Kebijakan ini menjelaskan data apa yang dipakai aplikasi dan bagaimana data itu diperlakukan.</p>
-
-<h2>1. Data yang Anda masukkan</h2>
-<p>Anda dapat memasukkan jenis transaksi, nama atau keterangan, kategori, jumlah uang, tanggal dan jam, serta catatan. Semua data ini <strong>hanya disimpan di perangkat Anda sendiri</strong>, pada penyimpanan lokal aplikasi. Data ini <strong>tidak dikirim ke server pengembang</strong> dan tidak dapat dilihat oleh pengembang.</p>
-
-<h2>2. Yang tidak kami lakukan</h2>
-<ul>
-<li>Aplikasi tidak meminta pendaftaran akun, nama, nomor telepon, atau email.</li>
-<li>Aplikasi tidak menampilkan iklan.</li>
-<li>Aplikasi tidak memakai alat pelacak atau analitik.</li>
-<li>Aplikasi tidak meminta akses ke kontak, lokasi, kamera, mikrofon, atau berkas lain di perangkat Anda.</li>
-<li>Kami tidak menjual atau membagikan data Anda kepada pihak mana pun.</li>
-</ul>
-
-<h2>3. Layanan pihak ketiga</h2>
-<ul>
-<li><strong>GitHub Pages</strong> dipakai untuk menyediakan berkas aplikasi. Saat aplikasi dibuka dengan internet, GitHub dapat mencatat data akses standar seperti alamat IP, sesuai kebijakan privasi GitHub. Data transaksi Anda tidak ikut terkirim.</li>
-<li><strong>Google Fonts</strong> dipakai untuk memuat jenis huruf. Saat aplikasi dibuka dengan internet, Google dapat menerima alamat IP perangkat Anda sesuai kebijakan privasi Google. Data transaksi Anda tidak ikut terkirim.</li>
-</ul>
-
-<h2>4. Berkas yang Anda buat</h2>
-<p>Fitur <em>Simpan catatan ke file</em>, <em>Unduh Excel (.csv)</em>, dan <em>Cetak</em> membuat berkas atas permintaan Anda. Berkas itu disimpan di perangkat Anda atau dibagikan ke tujuan yang Anda pilih sendiri (misalnya Google Drive atau WhatsApp). Pengembang tidak menerima berkas tersebut. Keamanan berkas setelah Anda simpan atau bagikan menjadi tanggung jawab Anda.</p>
-
-<h2>5. Menghapus data</h2>
-<p>Anda dapat menghapus transaksi satu per satu di dalam aplikasi. Untuk menghapus semua data, hapus data aplikasi atau copot pemasangan aplikasi dari perangkat Anda. Karena data tidak disimpan di server kami, kami tidak dapat memulihkan data yang sudah terhapus. Gunakan fitur simpan catatan ke file untuk membuat salinan.</p>
-
-<h2>6. Anak-anak</h2>
-<p>Aplikasi ini tidak ditujukan khusus untuk anak-anak dan tidak mengumpulkan data pribadi dari siapa pun.</p>
-
-<h2>7. Perubahan kebijakan</h2>
-<p>Jika kebijakan ini berubah, versi terbaru akan dipublikasikan di halaman ini disertai tanggal berlaku yang baru.</p>
-
-<h2>8. Kontak</h2>
-<p>Pertanyaan tentang kebijakan ini dapat dikirim ke: <strong>Hengkis700@gmail.com</strong></p>
-<p>Pengembang: <strong>Hengki Saputra</strong></p>
+<p class="meta"><span>Catatan Uang</span><span>Berlaku sejak 16 Desember 2026</span></p>
+</div>
+</header>
+<main>
+<article class="card"><p>Selamat datang di Catatan Uang. Aplikasi ini dibuat untuk membantu mencatat pemasukan dan pengeluaran sehari-hari dengan lebih mudah. Kami menghargai privasi pengguna. Di halaman ini, kami menjelaskan data apa saja yang digunakan aplikasi, di mana data disimpan, dan bagaimana pengguna dapat mengelolanya.</p><p>Catatan Uang dikembangkan dan dikelola secara mandiri oleh Hengki Saputra.</p><nav aria-label="Daftar isi"><strong>Daftar isi</strong><ol><li><a href="#data">Data yang digunakan</a></li><li><a href="#penyimpanan">Penyimpanan data</a></li><li><a href="#keamanan">Keamanan data</a></li><li><a href="#pihak-ketiga">Layanan pihak ketiga</a></li><li><a href="#berkas">Menyimpan dan memindahkan catatan</a></li><li><a href="#penghapusan">Menghapus data</a></li><li><a href="#anak">Penggunaan oleh anak-anak</a></li><li><a href="#perubahan">Perubahan kebijakan</a></li><li><a href="#kontak">Hubungi pengembang</a></li></ol></nav><h2 id="data">1. Data yang digunakan aplikasi</h2><p>Catatan Uang menggunakan informasi yang dimasukkan sendiri oleh pengguna saat mencatat transaksi, yaitu:</p><ul><li>Jenis transaksi, baik pemasukan maupun pengeluaran.</li><li>Keterangan dan kategori transaksi.</li><li>Jumlah uang.</li><li>Tanggal dan waktu transaksi.</li><li>Catatan tambahan, jika ada.</li></ul><p>Aplikasi juga menyimpan tanggal pertama kali digunakan dan tanggal terakhir catatan disimpan ke file. Informasi ini digunakan untuk membantu menampilkan pengingat pencadangan data.</p><p>Catatan Uang tidak meminta pengguna membuat akun atau mengisi nama, alamat email, nomor telepon, maupun lokasi. Aplikasi juga tidak mengakses kontak, kamera, atau mikrofon. Saat ini, aplikasi tidak menggunakan iklan, layanan analitik, atau pelacak aktivitas pengguna.</p><h2 id="penyimpanan">2. Di mana data disimpan?</h2><p>Catatan transaksi disimpan langsung di perangkat pengguna melalui penyimpanan lokal browser (local storage). Data transaksi tidak dikirim ke server milik pengembang. Karena itu, saya sebagai pembuat aplikasi tidak dapat melihat atau mengambil isi catatan keuangan pengguna, maupun memulihkannya jika sudah terhapus.</p><p>Agar aplikasi bisa dibuka tanpa koneksi internet, perangkat juga menyimpan salinan file aplikasi. Salinan tersebut tidak berisi catatan transaksi pengguna.</p><p>Aplikasi meminta browser untuk mempertahankan penyimpanan data agar tidak mudah terhapus secara otomatis. Namun, browser atau perangkat tetap dapat menolak permintaan tersebut atau menghapus data sesuai pengaturannya.</p><h2 id="keamanan">3. Bagaimana dengan keamanan data?</h2><p>Saat ini, Catatan Uang belum menyediakan enkripsi data maupun fitur penguncian menggunakan PIN. Data yang tersimpan secara lokal mungkin dapat diakses oleh orang lain yang bisa membuka perangkat dan profil browser yang sama.</p><p>Untuk menjaga privasi, sebaiknya aktifkan kunci layar perangkat dan hindari menggunakan profil browser bersama untuk menyimpan catatan pribadi. Keamanan data juga bergantung pada kondisi dan keamanan perangkat yang digunakan.</p><h2 id="pihak-ketiga">4. Layanan pihak ketiga</h2><p>Untuk menampilkan aplikasi, Catatan Uang menggunakan layanan berikut:</p><ul><li>GitHub Pages, untuk menyimpan dan menampilkan file aplikasi.</li><li>Google Fonts, untuk menyediakan jenis huruf pada tampilan aplikasi.</li></ul><p>Saat aplikasi diakses melalui internet, penyedia layanan tersebut mungkin menerima informasi teknis seperti alamat IP, jenis browser, dan waktu akses. Catatan transaksi pengguna tidak dikirim ke GitHub Pages atau Google Fonts.</p><p>Informasi lebih lanjut dapat dibaca melalui <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Kebijakan Privasi GitHub</a> dan <a href="https://policies.google.com/privacy" rel="noopener">Kebijakan Privasi Google</a>.</p><h2 id="berkas">5. Menyimpan dan memindahkan catatan</h2><p>Catatan Uang menyediakan beberapa fitur untuk membantu pengguna mengelola datanya:</p><ul><li>Simpan catatan (.json): membuat salinan seluruh transaksi untuk digunakan saat pemulihan.</li><li>Unduh Excel (.csv): mengunduh laporan transaksi bulanan dalam format CSV yang dapat dibuka dengan aplikasi spreadsheet.</li><li>Cetak: mencetak laporan melalui fitur cetak browser.</li><li>Pulihkan catatan: membaca file cadangan yang dipilih sendiri oleh pengguna.</li></ul><p>File dibuat di perangkat pengguna. Jika perangkat mendukung fitur berbagi, pengguna dapat memilih sendiri tujuan pengiriman file, misalnya layanan penyimpanan awan atau aplikasi pesan. Setelah dibagikan, file tersebut mengikuti kebijakan layanan tujuan. Pengembang tidak menerima salinan file yang dibagikan pengguna.</p><h2 id="penghapusan">6. Menghapus data</h2><p>Pengguna dapat menghapus transaksi satu per satu melalui tombol Hapus di aplikasi. Untuk menghapus seluruh catatan, pengguna dapat menghapus data situs atau data aplikasi melalui pengaturan browser maupun perangkat.</p><p>Data yang sudah terhapus tidak dapat dipulihkan oleh pengembang. Jika catatan masih diperlukan, simpan file cadangan terlebih dahulu. File yang sudah dibagikan ke layanan lain perlu dihapus langsung dari layanan tersebut.</p><h2 id="anak">7. Penggunaan oleh anak-anak</h2><p>Catatan Uang merupakan aplikasi pencatatan keuangan umum dan tidak secara khusus ditujukan untuk anak-anak. Aplikasi tidak meminta data pribadi melalui akun atau formulir pendaftaran.</p><h2 id="perubahan">8. Perubahan kebijakan privasi</h2><p>Jika ada perubahan pada fitur aplikasi atau layanan yang digunakan yang berpengaruh terhadap pengelolaan data, kebijakan privasi ini akan diperbarui. Versi terbaru akan ditampilkan di halaman ini beserta tanggal pembaruannya.</p><h2 id="kontak">9. Hubungi pengembang</h2><p>Jika ada pertanyaan, masukan, atau hal yang ingin disampaikan mengenai Catatan Uang, silakan hubungi pengembang melalui email berikut:</p><div class="kontak"><p><strong>Hengki Saputra</strong></p><p>Pengembang Catatan Uang</p><p><a href="mailto:Hengkis700@gmail.com">Hengkis700@gmail.com</a></p></div></article>
 </main>
+<footer>Catatan Uang · Dikembangkan secara mandiri oleh Hengki Saputra</footer>
 </body>
 </html>
